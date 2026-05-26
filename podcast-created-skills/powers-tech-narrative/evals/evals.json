@@ -1,0 +1,23 @@
+{
+  "skill_name": "powers-tech-narrative",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我想写一条推，介绍一个 AI Agent 工具，它能自动把 GitHub issue 拆成任务并提交 PR。现在素材只有功能点，写出来太像产品说明书，帮我写得有故事感一点。",
+      "expected_output": "应该触发 powers-tech-narrative。输出需要先找到被影响的开发者或团队，再构造效率与控制权之类的价值冲突，最后给出有张力但不玄乎的推文版本。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "根据这家 AI 初创公司的访谈素材，帮我写一篇创始人故事。不要流水账，我想写出他为什么在开源和商业化之间纠结，以及最后怎么做选择。",
+      "expected_output": "应该触发 powers-tech-narrative。输出需要使用人物洋葱模型、两个核心价值观冲突、逼到墙角的选择场景，并保留商业与技术事实。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我写一个 SDK 的安装说明，用户只需要知道 npm install、如何配置 API key、怎么跑第一个示例。",
+      "expected_output": "不应该完整触发 powers-tech-narrative，或只使用其中的直接表达原则。输出应避免故事化、价值观冲突、隐喻和悬念句式。",
+      "files": []
+    }
+  ]
+}

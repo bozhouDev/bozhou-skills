@@ -1,0 +1,49 @@
+# macOS / editor
+.DS_Store
+.vscode/
+*.swp
+*.swo
+
+# Dependencies / caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Logs and runtime output
+*.log
+logs/
+reports/
+output/
+dist/
+build/
+.tmp/
+tmp/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+config.local.yaml
+config.local.yml
+config.private.yaml
+config.private.yml
+secrets.*
+*.secret
+*.secrets
+*credentials*.json
+*credentials*.yaml
+*credentials*.yml
+*token*.json
+*token*.yaml
+*token*.yml
+*.pem
+*.key
+*.p12
+*.pfx
+.xurl
+.skills/
+.baoyu-skills/

@@ -1,0 +1,16 @@
+version: 4
+watermark:
+  enabled: false
+  content: ""
+  position: bottom-right
+  opacity: 0.7
+preferred_type: null
+preferred_palette: null
+preferred_rendering: null
+preferred_text: title-only
+preferred_mood: balanced
+default_aspect: "2.35:1"
+default_output_dir: imgs-subdir
+quick_mode: true
+language: null
+custom_palettes: []
