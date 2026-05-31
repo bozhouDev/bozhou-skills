@@ -6,8 +6,8 @@
  *   npx -y bun upload-r2.ts --file image.png --key custom-name.png
  *   npx -y bun upload-r2.ts --file image.png --json
  *
- * Env vars (or ~/.skills/.env):
- *   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET, R2_PUBLIC_URL
+ * Env vars (or .env.r2 / ~/.skills/.env):
+ *   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET, R2_PUBLIC_BASE_URL
  */
 
 import path from "node:path";
@@ -39,7 +39,8 @@ async function loadEnvFile(p: string): Promise<void> {
 async function loadEnv(): Promise<void> {
   const home = homedir();
   const cwd = process.cwd();
-  // Load in order: home generic, home baoyu-compat, cwd generic, cwd baoyu-compat
+  // Load in order: vault-local R2 config, home generic, home baoyu-compat, cwd generic, cwd baoyu-compat
+  await loadEnvFile(path.join(cwd, ".env.r2"));
   await loadEnvFile(path.join(home, ".skills", ".env"));
   await loadEnvFile(path.join(home, ".baoyu-skills", ".env"));
   await loadEnvFile(path.join(cwd, ".skills", ".env"));
@@ -58,12 +59,12 @@ Options:
   --json           Output JSON with url, key, bucket
   -h, --help       Show help
 
-Environment variables (set in ~/.skills/.env):
+Environment variables (set in .env.r2 or ~/.skills/.env):
   R2_ACCESS_KEY_ID      R2 access key
   R2_SECRET_ACCESS_KEY  R2 secret key
   R2_ACCOUNT_ID         Cloudflare account ID
   R2_BUCKET             Bucket name
-  R2_PUBLIC_URL         Public base URL (e.g. https://cdn.example.com)`);
+  R2_PUBLIC_BASE_URL    Public base URL (e.g. https://cdn.example.com)`);
 }
 
 async function main(): Promise<void> {

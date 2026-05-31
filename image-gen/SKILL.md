@@ -5,7 +5,7 @@ description: AI image generation with OpenAI, Google and DashScope APIs. Support
 
 # Image Generation
 
-Generate images via OpenAI, Google Gemini, or DashScope APIs. Optional R2 upload.
+Generate images via OpenAI, Google Gemini, or DashScope APIs. R2 upload is the default workflow for persistent article/social images.
 
 ## Scripts
 
@@ -68,7 +68,7 @@ npx -y bun ${SKILL_DIR}/scripts/main.ts --prompt "A cat" --image out.png --provi
 
 ## Environment Variables
 
-Set in `~/.skills/.env` or `~/.baoyu-skills/.env`:
+Set in the vault-local `.env.r2`, `~/.skills/.env`, or `~/.baoyu-skills/.env`:
 
 | Variable | Description |
 |----------|-------------|
@@ -79,7 +79,7 @@ Set in `~/.skills/.env` or `~/.baoyu-skills/.env`:
 | `R2_SECRET_ACCESS_KEY` | Cloudflare R2 secret key |
 | `R2_ACCOUNT_ID` | Cloudflare account ID |
 | `R2_BUCKET` | R2 bucket name |
-| `R2_PUBLIC_URL` | Public base URL (e.g. `https://cdn.example.com`) |
+| `R2_PUBLIC_BASE_URL` | Public base URL (e.g. `https://cdn.example.com`) |
 
 ## Provider Selection
 
@@ -89,8 +89,18 @@ With `--ref`: Google first (Gemini multimodal), then OpenAI.
 ## R2 Upload
 
 Uses AWS SigV4 signing with built-in Node.js crypto — no external dependencies.
-With `--r2`, prints R2 public URL instead of local path.
+With `--r2`, prints the R2 public URL instead of the local path. For article/social images, always use `--r2` and insert the returned URL into Markdown; keep local files only as temporary cache.
 
 ## Generation Mode
 
 Sequential by default. For parallel batch generation, use multiple background subagents.
+
+
+## Default Workflow in This Vault
+
+For any image that will be referenced by articles, tweets, covers, or long-lived notes:
+
+1. Generate the image to a temporary or ignored local path.
+2. Upload immediately with `--r2` or `scripts/upload-r2.ts`.
+3. Insert the returned `R2_PUBLIC_BASE_URL` URL into Markdown.
+4. Do not rely on committed local image files as the canonical asset.

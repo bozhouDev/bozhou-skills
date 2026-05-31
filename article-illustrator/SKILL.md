@@ -54,7 +54,7 @@ description: 为文章生成配图。分析文章结构，判断哪些位置需�
 ## 工作流程
 
 ```
-1. 分析文章 → 2. 确认设置 → 3. 生成大纲 → 4. 写 prompt → 5. 生成图片 → 6. 插入文章
+1. 分析文章 → 2. 确认设置 → 3. 生成大纲 → 4. 写 prompt → 5. 生成图片并上传 R2 → 6. 插入远程图片 URL
 ```
 
 ---
@@ -225,34 +225,36 @@ ASPECT: 16:9
 
 ---
 
-### Step 5：生成图片
+### Step 5：生成图片并上传 R2
 
-用 image-gen skill 逐张生成：
+用 image-gen skill 逐张生成，并且默认上传到 R2：
 
 ```bash
 npx -y bun <image-gen-skill-path>/scripts/main.ts \
   --prompt "<prompt内容>" \
-  --image "<输出路径>/NN-{type}-{slug}.png" \
-  --ar 16:9
+  --image "<临时输出路径>/NN-{type}-{slug}.png" \
+  --ar 16:9 \
+  --r2 \
+  --r2-key "images/articles/{article-slug}/NN-{type}-{slug}.png"
 ```
 
-image-gen skill 路径：先检查项目级 `.claude/skills/image-gen/`。
+image-gen skill 路径：优先检查项目级 `.claude/skills/image-gen/`，其次 `.agents/skills/image-gen/`。R2 配置读取 vault 根目录 `.env.r2`。
 
-**封面图**：除了文章内插图外，默认额外生成一张封面图（`cover.png`），使用 `--ar 2.35:1` 比例（公众号封面尺寸）。封面图插入文章 frontmatter 之后、正文之前。
+**封面图**：除了文章内插图外，默认额外生成一张封面图（`cover.png`），使用 `--ar 2.35:1` 比例（公众号封面尺寸）。封面图也必须上传 R2，使用类似 `images/articles/{article-slug}/cover.png` 的 key；插入文章 frontmatter 之后、正文之前的是 R2 公开 URL。
 
-每张生成后报告进度："Generated X/N"。失败则重试一次，仍失败则跳过并记录。
+每张生成并上传后记录 R2 URL，报告进度："Generated + uploaded X/N"。生成失败或上传失败都重试一次，仍失败则跳过并记录。
 
 ---
 
-### Step 6：插入文章
+### Step 6：插入远程图片 URL
 
-在对应段落后插入：
+在对应段落后插入 R2 公开 URL：
 
 ```markdown
-![简要描述](相对路径/NN-{type}-{slug}.png)
+![简要描述](https://your-r2-domain/images/articles/{article-slug}/NN-{type}-{slug}.png)
 ```
 
-alt text 用简洁的中文描述，与文章语言一致。
+alt text 用简洁的中文描述，与文章语言一致。不要把长期图片链接写成本地 `imgs/...` 路径；本地文件只作为临时缓存。
 
 完成后输出摘要：
 
@@ -260,10 +262,10 @@ alt text 用简洁的中文描述，与文章语言一致。
 配图完成！
 文章：[path]
 类型：[type] | 密度：[level]
-图片：X/N 张生成成功
+图片：X/N 张生成并上传成功
 
 位置：
-- 01-xxx.png → "章节名" 之后
+- 01-xxx.png → R2 URL → "章节名" 之后
 - 02-yyy.png → "章节名" 之后
 ```
 

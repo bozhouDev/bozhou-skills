@@ -28,11 +28,11 @@ Options:
   --json                    JSON output
   -h, --help
 
-Env vars (set in ~/.skills/.env):
+Env vars (set in .env.r2, ~/.skills/.env, or environment):
   GOOGLE_API_KEY / GEMINI_API_KEY
   OPENAI_API_KEY
   DASHSCOPE_API_KEY
-  R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET, R2_PUBLIC_URL`);
+  R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET, R2_PUBLIC_BASE_URL`);
 }
 
 function parseArgs(argv: string[]): Args {
@@ -95,6 +95,7 @@ async function loadEnv(): Promise<void> {
   const home = homedir();
   const cwd = process.cwd();
   const files = [
+    path.join(cwd, ".env.r2"),
     path.join(home, ".skills", ".env"),
     path.join(home, ".baoyu-skills", ".env"),
     path.join(cwd, ".skills", ".env"),
